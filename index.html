@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101113">
+    <meta name="description" content="Quick BPM and semitone pitch calculator for sample-based music production.">
+    <title>BPM / Semitone Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calculator" aria-labelledby="app-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Breakbeat Utility</p>
+            <h1 id="app-title">BPM / Semitone Calculator</h1>
+          </div>
+          <div class="status-light" aria-hidden="true"></div>
+        </div>
+
+        <div class="input-grid">
+          <label class="field">
+            <span>Original BPM</span>
+            <input id="originalBpm" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Enter BPM">
+          </label>
+
+          <label class="field">
+            <span>Target BPM</span>
+            <input id="targetBpm" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Enter BPM">
+          </label>
+
+          <label class="field">
+            <span>Semitone</span>
+            <input id="semitone" type="number" inputmode="decimal" step="0.01" placeholder="Enter semitone">
+          </label>
+        </div>
+
+        <div class="result-grid" aria-live="polite">
+          <div class="result-panel">
+            <span class="result-label">Required Pitch</span>
+            <strong id="requiredPitch">-- semitones</strong>
+          </div>
+          <div class="result-panel">
+            <span class="result-label">New BPM</span>
+            <strong id="newBpm">-- BPM</strong>
+          </div>
+        </div>
+
+        <section class="preset-section" aria-labelledby="preset-title">
+          <div class="section-header">
+            <h2 id="preset-title">Common Downshifts</h2>
+            <span>from Original BPM</span>
+          </div>
+          <div id="presetList" class="preset-list"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
